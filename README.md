@@ -50,8 +50,8 @@ A modern, full-featured URL shortening web application built with React and Type
 
 Before you begin, ensure you have the following installed:
 
-- **Node.js** (v16 or higher)
-- **npm** or **pnpm** package manager
+- **Node.js** (v20 or higher)
+- **pnpm** package manager
 - A **Supabase** account (for authentication)
 - A **Spoo.me** account (optional, for higher rate limits)
 
@@ -62,15 +62,13 @@ Before you begin, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/scissorsWeb.git
+git clone https://github.com/lawalOyinlola/scissorsWeb.git
 cd scissorsWeb
 ```
 
 ### 2. Install Dependencies
 
 ```bash
-npm install
-# or
 pnpm install
 ```
 
@@ -99,20 +97,10 @@ VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ### 4. Start Development Server
 
 ```bash
-npm run dev
-# or
 pnpm dev
 ```
 
 The application will be available at `http://localhost:5173` (or your configured port).
-
----
-
-## 📚 Documentation
-
-- **[SPOO_ME_SETUP.md](./SPOO_ME_SETUP.md)** - Complete guide for setting up Spoo.me API
-- **[QR_CODE_FIX.md](./QR_CODE_FIX.md)** - QR code generation implementation details
-- **[API_IMPROVEMENTS.md](./API_IMPROVEMENTS.md)** - API integration improvements
 
 ---
 
@@ -143,7 +131,7 @@ The application will be available at `http://localhost:5173` (or your configured
 ### Core
 
 - **react** ^18.2.0 - UI library
-- **react-router-dom** ^6.22.3 - Routing
+- **react-router-dom** ^7.18.2 - Routing
 - **typescript** ^5.2.2 - Type safety
 
 ### UI & Animation
@@ -210,19 +198,19 @@ scissorsWeb/
 
 ```bash
 # Start development server
-npm run dev
+pnpm dev
 
 # Build for production
-npm run build
+pnpm run build
 
 # Preview production build
-npm run preview
+pnpm run preview
 
 # Run linter
-npm run lint
+pnpm run lint
 
 # Run tests
-npm test
+pnpm test
 ```
 
 ---
@@ -307,8 +295,7 @@ This project is part of the AltSchool Capstone Project.
 For issues, questions, or contributions, please:
 
 - Open an issue on GitHub
-- Check the documentation files in the repository
-- Review the [SPOO_ME_SETUP.md](./SPOO_ME_SETUP.md) for API setup help
+- Review the [Spoo.me API docs](https://docs.spoo.me/) for API setup help
 
 ---
 
