@@ -322,7 +322,7 @@ For issues, questions, or contributions, please:
 
 ## 👨‍💻 Developer
 
-**Built by [Yero](https://lawaloyinlola.com/)**
+**Built by [LAWAL](https://lawaloyinlola.com/)**
 
 - **Portfolio**: [lawaloyinlola.com](https://lawaloyinlola.com/)
 - **GitHub**: [@lawalOyinlola](https://github.com/lawalOyinlola)
