@@ -94,7 +94,14 @@ VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 
 **Note:** The Spoo.me API key is optional but recommended for higher rate limits (60/min vs 20/min).
 
-### 4. Start Development Server
+### 4. Set Up the Database
+
+Open the Supabase SQL editor for your project and run these two files in order:
+
+1. `supabase/migrations/20261201120000_short_links_rls.sql` creates the `short_links` table if it does not exist and turns on row-level security. Each signed-in user can read, create and delete only their own links. Anonymous visitors cannot read the table.
+2. `supabase/tests/short_links_rls.sql` checks those policies inside a transaction and rolls back. The last row must read `PASS: short_links RLS checks passed`.
+
+### 5. Start Development Server
 
 ```bash
 pnpm dev
