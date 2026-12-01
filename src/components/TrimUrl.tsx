@@ -228,6 +228,7 @@ const TrimURL: React.FC<TrimUrlProps> = ({ session }) => {
                 .from("short_links")
                 .insert([
                   {
+                    user_id: session.user.id,
                     long_link: formData.url,
                     short_link: shortenedUrl,
                     qrcode: qrCodeImageUrl,

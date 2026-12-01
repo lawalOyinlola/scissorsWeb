@@ -392,14 +392,16 @@ const MyUrlPage: React.FC<UrlPageProps> = ({ session }) => {
 
   // Handle the click of delete button(confirm)
   const handleDeleteLink = async () => {
-    if (!selectedLink) return;
+    if (!selectedLink || !session) return;
 
-    // Delete from database
+    // Delete from database. RLS enforces ownership on the server; the
+    // user_id filter keeps the query explicit about whose row it targets.
     try {
       const { data, error } = await supabase
         .from("short_links")
         .delete()
-        .eq("id", selectedLink.id);
+        .eq("id", selectedLink.id)
+        .eq("user_id", session.user.id);
       if (error) {
         throw error;
       }
