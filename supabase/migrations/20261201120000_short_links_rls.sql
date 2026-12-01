@@ -31,21 +31,36 @@ revoke all on table public.short_links from anon;
 revoke all on table public.short_links from authenticated;
 grant select, insert, delete on table public.short_links to authenticated;
 
-drop policy if exists "short_links_select_own" on public.short_links;
+-- Drop every existing policy on the table, not only the ones this file
+-- creates. Postgres ORs permissive policies together, so one leftover policy
+-- such as a dashboard template with `with check (true)` overrides the
+-- owner checks below.
+do $$
+declare
+  p record;
+begin
+  for p in
+    select policyname
+    from pg_policies
+    where schemaname = 'public' and tablename = 'short_links'
+  loop
+    execute format('drop policy %I on public.short_links', p.policyname);
+  end loop;
+end
+$$;
+
 create policy "short_links_select_own"
   on public.short_links
   for select
   to authenticated
   using ((select auth.uid()) = user_id);
 
-drop policy if exists "short_links_insert_own" on public.short_links;
 create policy "short_links_insert_own"
   on public.short_links
   for insert
   to authenticated
   with check ((select auth.uid()) = user_id);
 
-drop policy if exists "short_links_delete_own" on public.short_links;
 create policy "short_links_delete_own"
   on public.short_links
   for delete
