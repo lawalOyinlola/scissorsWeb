@@ -9,6 +9,37 @@
 
 begin;
 
+-- 0. The table has RLS on and exactly the three policies from the migration.
+--    Any other policy is ORed in and can widen access.
+do $$
+declare
+  extra text;
+begin
+  if not (select relrowsecurity from pg_class where oid = 'public.short_links'::regclass) then
+    raise exception 'FAIL setup: row-level security is off on public.short_links';
+  end if;
+
+  select string_agg(format('%s (%s, %s)', policyname, cmd, permissive), ', ')
+  into extra
+  from pg_policies
+  where schemaname = 'public'
+    and tablename = 'short_links'
+    and policyname not in (
+      'short_links_select_own',
+      'short_links_insert_own',
+      'short_links_delete_own'
+    );
+  if extra is not null then
+    raise exception 'FAIL setup: unexpected policies on short_links: %', extra;
+  end if;
+
+  if (select count(*) from pg_policies
+      where schemaname = 'public' and tablename = 'short_links') <> 3 then
+    raise exception 'FAIL setup: short_links does not have all three owner policies';
+  end if;
+end
+$$;
+
 -- Two throwaway users and one link each, created as postgres (bypasses RLS).
 insert into auth.users (id, email)
 values
@@ -62,7 +93,7 @@ begin
   begin
     insert into public.short_links (user_id, long_link, short_link)
     values ('00000000-0000-4000-8000-00000000000b', 'https://example.com/x', 'https://spoo.me/rls-x');
-    raise exception 'FAIL insert: user A created a row owned by user B';
+    raise exception 'FAIL insert: user A inserted a row with user_id set to user B';
   exception
     when insufficient_privilege then null; -- expected: RLS violation (42501)
   end;
